@@ -1,41 +1,34 @@
-// 🌍 Global Scope
-const restaurantName = "Flatburger Restaurant";
-const burgers = ["Cheese Burger", "Chicken Burger", "Veggie Burger"];
-const milkshakes = ["Vanilla Shake", "Chocolate Shake", "Strawberry Shake"];
+// GLOBAL SCOPE
+const burgers = ["Hamburger", "Cheeseburger"];
+global.burgers = burgers;
 
-// Function to display full menu (Function Scope)
-function showMenu() {
-  let output = `Welcome to ${restaurantName}!\n\n`;
+let featuredDrink = "Strawberry Milkshake";
+global.featuredDrink = featuredDrink;
 
-  output += "🍔 Burgers:\n";
-  burgers.forEach(function (b) { output += " - " + b + "\n"; });
+// FUNCTION: addBurger
+function addBurger() {
+  const newBurger = "Flatburger";
+  burgers.push(newBurger);
+}
+global.addBurger = addBurger;
 
-  output += "\n🥤 Milkshakes:\n";
-  milkshakes.forEach(function (m) { output += " - " + m + "\n"; });
-
-  document.getElementById("output").textContent = output;
+// IF BLOCK
+if (true) {
+  const anotherNewBurger = "Maple Bacon Burger";
+  burgers.push(anotherNewBurger);
 }
 
-// Function to handle ordering (Function Scope)
-function orderItem(item) {
-  let result = "";
-
-  // Block Scope
-  if (burgers.includes(item)) {
-    let type = "Burger";
-    result = `You ordered: ${item} — Type: ${type}`;
-  } else if (milkshakes.includes(item)) {
-    let type = "Milkshake";
-    result = `You ordered: ${item} — Type: ${type}`;
-  } else {
-    result = "Item not on the menu";
-  }
-
-  document.getElementById("output").textContent = result;
+// FUNCTION: changeFeaturedDrink (FIX IS HERE)
+function changeFeaturedDrink() {
+  featuredDrink = "The JavaShake";
+  global.featuredDrink = featuredDrink;
 }
+global.changeFeaturedDrink = changeFeaturedDrink;
 
-// Prompt user to type order
-function orderPrompt() {
-  const item = prompt("Enter item name to order:");
-  if (item) orderItem(item.trim());
-}
+// EXPORT (IMPORTANT)
+module.exports = {
+  burgers,
+  get featuredDrink() { return featuredDrink; },
+  addBurger,
+  changeFeaturedDrink
+};
